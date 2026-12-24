@@ -1,0 +1,50 @@
+[project]
+name = "mapping"
+version = "0.1.0"
+description = "Real-time crowdsourced digital mapping platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "aiokafka>=0.12.0",
+  "fastapi>=0.115.0",
+  "h3>=4.1.0",
+  "httpx>=0.28.0",
+  "prometheus-client>=0.21.0",
+  "psycopg[binary,pool]>=3.2.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.6.0",
+  "redis>=5.2.0",
+  "uvicorn[standard]>=0.32.0",
+  "websockets>=14.0",
+]
+
+[project.scripts]
+mapping-api = "mapping.cli:api"
+mapping-worker = "mapping.cli:worker"
+mapping-migrate = "mapping.cli:migrate"
+mapping-demo = "mapping.cli:demo"
+mapping-dev = "mapping.cli:dev"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.uv]
+package = true
